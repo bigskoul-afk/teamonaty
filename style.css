@@ -1,0 +1,82 @@
+/* Fondo de la página */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ffe6f0, #ffb6c1); /* Fondo rosita */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor del mensaje */
+.container {
+  position: relative;
+  background: rgba(220, 200, 255, 0.95); /* Fondo morado pastel */
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 600px;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Título */
+.title {
+  font-size: 2em;
+  color: #ff4b5c;
+  margin-bottom: 20px;
+}
+
+/* Carta */
+#letter {
+  font-size: 1.1em;
+  color: #333;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Corazones y flores flotando */
+.hearts, .flowers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart, .flower {
+  position: absolute;
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+}
+
+.heart {
+  background: red;
+  clip-path: polygon(50% 0%, 61% 12%, 75% 12%, 87% 25%, 87% 38%, 75% 50%, 50% 75%, 25% 50%, 13% 38%, 13% 25%, 25% 12%, 39% 12%);
+}
+
+.flower {
+  background: pink;
+  border-radius: 50%;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Ocultar reproductor de audio */
+audio {
+  display: none;
+}
